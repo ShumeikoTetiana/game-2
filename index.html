@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Memory Pair Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+    <h1> Memory Pair Game</h1>
+
+    <div id="settings-screen" class="screen">
+        <div class="settings-box">
+            <h2>Налаштування гри</h2>
+
+            <div class="field">
+                <label>Кількість гравців:</label>
+                <div class="btn-group">
+                    <button class="toggle-btn active" data-players="1" onclick="selectPlayers(1)">1 гравець</button>
+                    <button class="toggle-btn" data-players="2" onclick="selectPlayers(2)">2 гравці</button>
+                </div>
+            </div>
+
+            <div class="field" id="player1-name-field">
+                <label>Ім'я гравця 1:</label>
+                <input type="text" id="player1-name" placeholder="Гравець 1" maxlength="20"/>
+            </div>
+
+            <div class="field hidden" id="player2-name-field">
+                <label>Ім'я гравця 2:</label>
+                <input type="text" id="player2-name" placeholder="Гравець 2" maxlength="20"/>
+            </div>
+
+            <div class="field">
+                <label>Розмір поля:</label>
+                <div class="btn-group">
+                    <button class="toggle-btn active" data-grid="16" onclick="selectGrid(16)">4×4</button>
+                    <button class="toggle-btn" data-grid="20" onclick="selectGrid(20)">4×5</button>
+                    <button class="toggle-btn" data-grid="24" onclick="selectGrid(24)">4×6</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Складність:</label>
+                <div class="btn-group">
+                    <button class="toggle-btn active" data-diff="easy" onclick="selectDiff('easy')">Easy (3 хв)</button>
+                    <button class="toggle-btn" data-diff="normal" onclick="selectDiff('normal')">Normal (2 хв)</button>
+                    <button class="toggle-btn" data-diff="hard" onclick="selectDiff('hard')">Hard (1 хв)</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Кількість раундів:</label>
+                <div class="rounds-ctrl">
+                    <button onclick="changeRounds(-1)">−</button>
+                    <span id="rounds-display">1</span>
+                    <button onclick="changeRounds(1)">+</button>
+                </div>
+            </div>
+
+            <div class="settings-btns">
+                <button class="btn-secondary" onclick="resetSettings()">Скинути налаштування</button>
+                <button class="btn-primary" onclick="startGame()">Розпочати гру</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen hidden">
+        <div class="game-header">
+            <div class="game-info">
+                <span id="current-player-label">Хід: Гравець 1</span>
+                <span id="round-label">Раунд 1 / 1</span>
+            </div>
+            <div class="game-info">
+                <span id="timer-display"> 3:00</span>
+                <span id="moves-display">Ходи: 0</span>
+            </div>
+            <button class="btn-secondary small" onclick="restartRound()">Рестарт</button>
+        </div>
+
+        <div class="scores-bar" id="scores-bar"></div>
+        <div id="board" class="board"></div>
+    </div>
+
+    <div id="results-screen" class="screen hidden">
+        <div class="results-box">
+            <h2 id="winner-title"> Переможець!</h2>
+            <div id="stats-table"></div>
+            <button class="btn-primary" onclick="showSettings()">Нова гра</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
